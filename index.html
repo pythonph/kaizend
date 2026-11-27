@@ -14,211 +14,28 @@
   <!-- Font: Glacial Indifference -->
   <link href="https://fonts.cdnfonts.com/css/glacial-indifference-2" rel="stylesheet">
 
-  <style>
-    :root {
-      --bg: #f2f3f5;
-      --text: #1f313c;
-      --muted: #d5d8db;
-      --accent-blue: #4489d9;
-      --card: #ffffff;
-      --radius: 14px;
-      --maxw: 980px;
-      --navh: 58px;
-      --pad-section: 130px; /* increased spacing */
-    }
-
-    html { scroll-behavior: smooth; }
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: 'Glacial Indifference', system-ui, -apple-system, sans-serif;
-      font-size: 18px;
-      line-height: 1.75;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    a { color: var(--accent-blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Navigation */
-    .topnav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      height: var(--navh);
-      background: var(--bg);
-      border-bottom: 1px solid var(--muted);
-      backdrop-filter: blur(6px);
-    }
-
-    .topnav .wrap {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      font-weight: 700;
-      color: var(--text);
-      font-size: 18px;
-      letter-spacing: 0.2px;
-    }
-
-    .navlinks {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 15px;
-    }
-
-    .navlinks a { color: var(--text); opacity: 0.85; }
-    .navlinks a:hover { opacity: 1; text-decoration: underline; }
-
-    .wrap {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    header, section {
-      padding: var(--pad-section) 0;
-    }
-
-    .rule {
-      width: 60%;
-      height: 1px;
-      background: var(--muted);
-      margin: var(--pad-section) auto;
-    }
-
-    h1, h2, h3 {
-      margin: 0 0 0.6em 0;
-      line-height: 1.25;
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    h1 {
-      font-size: clamp(36px, 5vw, 56px);
-      text-align: center;
-    }
-
-    h2 {
-      font-size: clamp(26px, 3vw, 34px);
-      text-align: center;
-      border-bottom: 3px solid var(--text);
-      display: inline-block;
-      padding-bottom: 0.3em;
-      margin-bottom: 1.5em;
-    }
-
-    h3 { font-size: 20px; margin-top: 0; }
-
-    p {
-      margin: 0 0 1.4em 0;
-      color: var(--text);
-    }
-
-    .lead {
-      font-size: 20px;
-      text-align: center;
-      max-width: 780px;
-      margin: 0 auto 1.5em;
-    }
-
-    .muted { color: #4a5c68; text-align: center; }
-
-    /* HERO */
-    .hero {
-      text-align: center;
-      padding-top: calc(var(--pad-section) + 40px);
-    }
-
-    .hero-logo {
-      margin: 0 auto 50px;
-      max-width: 320px; /* limits logo width */
-      text-align: center;
-    }
-
-    .hero-logo img {
-      width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-      border-radius: 8px; /* optional: keeps soft rounded edges */
-    }
-
-
-    .cta {
-      display: inline-block;
-      padding: 16px 28px;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent-blue);
-      color: #fff;
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0.4px;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .cta:hover { background: #67b8ec; }
-    .cta:active { transform: translateY(1px); }
-
-    .bar {
-      text-align: center;
-      margin-top: 2.5em;
-    }
-
-    .grid {
-      display: grid;
-      gap: 24px;
-      grid-template-columns: 1fr;
-    }
-
-    .cards { margin-top: 40px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--muted);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-
-    @media (min-width: 760px) {
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
-      .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .list { padding-left: 1em; }
-    .list li { margin: 0.7em 0; }
-
-    footer {
-      padding: 60px 0;
-      text-align: center;
-      font-size: 15px;
-      color: #4a5c68;
-      border-top: 1px solid var(--muted);
-      background: var(--bg);
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
   <!-- TOP NAV -->
   <nav class="topnav" aria-label="Primary">
     <div class="wrap">
-      <a class="brand" href="#hero">PythonPH Kaizend</a>
-      <div class="navlinks">
+      <a class="brand" href="#hero" aria-label="PythonPH Kaizend — back to top">
+        <img src="kaizend-logo.svg" alt="PythonPH Kaizend" width="214" height="70">
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="navlinks" aria-expanded="false" hidden>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="navlinks" id="navlinks">
         <a href="#what-is-kaizend">What is Kaizend?</a>
+        <a href="#why-kaizend">Why Be Part of Kaizend?</a>
+        <a href="#get-involved">How to Get Started?</a>
         <a href="#philosophy">Philosophy</a>
         <a href="#structure">Leadership Structure</a>
         <a href="#rhythm">Rhythm</a>
-        <a href="#privileges">Privileges & Upkeep</a>
+        <a href="#privileges">Growth &amp; Commitments</a>
         <a href="#faq">FAQ</a>
 <!--         <a href="#apply">Apply</a> -->
       </div>
@@ -226,42 +43,128 @@
   </nav>
 
   <!-- HERO -->
-  <header class="hero wrap" id="hero">
-    <div class="hero-logo">
-      <img src="kaizend-logo.svg" alt="PythonPH Logo">
+  <main>
+  <header class="hero" id="hero">
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Kaizend Leadership Program</p>
+        <p class="hero-subtitle">PythonPH’s Core Volunteer Leadership Program</p>
+        <h1><span class="hero-line">A Platform for</span> <span class="hero-line accent">Self-Improvement</span> <span class="hero-line">and Making a Difference</span></h1>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#get-involved">Explore PythonPH events</a>
+          <a class="button button-secondary" href="#what-is-kaizend">How Kaizend works</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 60 480 450" fill="none">
+          <defs>
+            <linearGradient id="stone-blue" x1="150" y1="170" x2="330" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#67b8ec"/><stop offset="1" stop-color="#4489d9"/></linearGradient>
+            <linearGradient id="stone-dark" x1="170" y1="300" x2="320" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#385363"/><stop offset="1" stop-color="#1f313c"/></linearGradient>
+          </defs>
+          <circle cx="240" cy="250" r="178" fill="#e6edf4" fill-opacity=".65"/>
+          <ellipse cx="240" cy="431" rx="159" ry="37" stroke="#4489d9" stroke-opacity=".18"/>
+          <ellipse cx="240" cy="431" rx="108" ry="22" stroke="#4489d9" stroke-opacity=".3"/>
+          <path d="M240 421c-53 13-100-2-117-43 55-8 96 4 117 43Z" fill="#73ca3b"/>
+          <path d="M240 421c40-39 78-48 119-28-28 33-67 44-119 28Z" fill="#5ca62f"/>
+          <path d="M153 358c3-22 37-38 84-38 49 0 86 16 90 39 4 24-26 36-88 36-61 0-89-13-86-37Z" fill="url(#stone-dark)"/>
+          <path d="M168 294c1-22 25-38 66-39 47-2 80 18 80 39 0 23-29 31-75 31-45 0-72-8-71-31Z" fill="url(#stone-blue)"/>
+          <path d="M190 233c0-20 22-37 50-38 30-1 54 17 55 36 1 20-20 28-51 28-33 0-54-7-54-26Z" fill="#67b8ec"/>
+          <path d="M211 174c-2-17 11-36 30-38 20-3 36 12 38 29 3 18-12 29-33 30-21 2-33-6-35-21Z" fill="#93defb"/>
+          <path d="M221 155c5-6 11-9 17-9" stroke="white" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
     </div>
-    <h1>PythonPH Kaizend: A Platform for Self-Improvement and Making a Difference</h1>
   </header>
 
   <!-- WHAT IS KAIZEND -->
-  <section class="wrap" id="what-is-kaizend">
+  <section class="section section-white" id="what-is-kaizend">
+    <div class="wrap">
+    <h2>What is Kaizend?</h2>
+    <div class="intro-copy">
     <p class="lead">
       <strong>Kaizend</strong> is how PythonPH <strong>nurtures and sustains its leaders</strong> — our continuous improvement and leadership program for core volunteers who keep the community evolving, and thriving.
     </p>
     <p class="lead">We welcome individuals who are drawn towards <strong>self-improvement</strong> and <strong>making
     a difference</strong>. Joining Kaizend means becoming part of a like-minded group,
-    collectively working towards the positive growth of PythonPH.</p>
+    collectively working towards the positive growth of PythonPH. We welcome technical and nontechnical contributors alike.</p>
 
-    <div class="grid grid-3 cards">
+    </div>
+    <div class="developmental-value">
+      <p class="developmental-lead">Grow as an individual while helping the community grow.</p>
+    <div class="grid grid-4 cards feature-cards">
       <article class="card">
-        <h3>Succession &amp; Leadership</h3>
-        <p>Each year, new leaders step up through a smooth handover of experience and responsibility, keeping knowledge and momentum alive.</p>
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 18v-5h5v5M9 18V9h5v9M14 18V5h5v13M3 21h18"/></svg></span>
+        <h3>Explore and Develop</h3>
+        <p>Explore your interests, learn new skills, and take on projects that challenge what you already know—beyond your day job.</p>
       </article>
       <article class="card">
-        <h3>Growth with Purpose</h3>
-        <p>We believe in a balance between personal growth and commitment to our shared cause.</p>
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21V11M12 15C5 15 3 11 3 5c6 0 9 3 9 8M12 11c0-5 3-8 9-8 0 6-3 9-9 9"/></svg></span>
+        <h3>Lead Through Contribution</h3>
+        <p>Learn by doing: take ownership, collaborate across teams, and navigate real challenges—experiences that let you practice leadership through meaningful work.</p>
       </article>
       <article class="card">
-        <h3>Platform for Contributions & Real Impact</h3>
-        <p>We're not just a group, but a platform where your contributions and volunteer spirit can have a real impact.</p>
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></span>
+        <h3>Turn Ideas into Action</h3>
+        <p>Bring forward ideas, experiment with others, and help create initiatives that make a meaningful difference to the Python community.</p>
       </article>
+      <article class="card">
+        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.4-4 2.2-6 5.5-6s5.1 2 5.5 6M14 15c3.7-.8 6.2.9 7 4.5M15 4.8c1.4-.7 3.3-.2 4 1.2"/></svg></span>
+        <h3>Grow Alongside Others</h3>
+        <p>Learn from people with different experiences and perspectives, share what you know, and develop technical, interpersonal, and life skills together.</p>
+      </article>
+    </div>
+    </div>
     </div>
   </section>
 
-  <div class="rule"></div>
+  <!-- WHY BE PART OF KAIZEND -->
+  <section class="section" id="why-kaizend">
+    <div class="wrap">
+      <h2>Why Be Part of Kaizend?</h2>
+      <p class="lead">Grow as an individual while helping the community grow.</p>
+      <p class="why-intro">Explore your interests, challenge yourself, and learn alongside people who care about their craft and community. You don’t need to have everything figured out — curiosity, initiative, and a willingness to learn are a good place to start.</p>
+      <div class="grid grid-3 cards why-cards">
+        <article class="card"><h3>Learn Beyond Your Day Job</h3><p>Explore new technologies, pursue your curiosities, exchange knowledge, and work on projects that challenge what you already know.</p></article>
+        <article class="card"><h3>Develop Your Leadership Skills</h3><p>Learn by doing. Take ownership of projects, collaborate across teams, and navigate real-world challenges through conferences and community initiatives.</p></article>
+        <article class="card"><h3>Turn Ideas into Action</h3><p>Explore ideas, experiment, and collaborate on initiatives that could benefit the community.</p></article>
+        <article class="card"><h3>Grow Alongside Like-Minded Individuals</h3><p>Learn from fellow volunteers with different experiences, perspectives, and expertise, and build meaningful relationships along the way.</p></article>
+        <article class="card"><h3>Become a More Well-Rounded Individual</h3><p>Develop not just technical skills, but also soft skills, life skills, self-awareness, and the ability to balance different aspects of life.</p></article>
+        <article class="card"><h3>Make a Meaningful Difference</h3><p>Be part of something beyond yourself. Help create opportunities for others and contribute to a thriving Philippine Python community.</p></article>
+      </div>
+      <div class="grid cards growth-practice">
+        <article class="card">
+          <h3>What Growth Can Look Like in Practice</h3>
+          <p><strong>Kaizend Research Program:</strong> An initiative being launched to help volunteers pursue an open-source Python project at the edge of what they already know. Learn at your own pace, alongside a community of curious minds.</p>
+          <p>Growth also happens through organizing PyCon and community events, taking on committee responsibilities, reflecting together during team building, and exploring technical learning opportunities.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO GET STARTED -->
+  <section class="section section-white" id="get-involved">
+    <div class="wrap">
+      <h2>How to Get Started?</h2>
+      <aside class="get-involved" aria-labelledby="get-involved-title">
+        <h3 id="get-involved-title">Start by getting to know the community.</h3>
+        <p>Join our events throughout the year, say hello, and get a feel for PythonPH. When you’re ready, try helping with design, marketing, or logistics for a meetup, workshop, or online event—or offer to share your knowledge as a speaker. We usually post calls for volunteers during PyCon preparation season.</p>
+        <div class="community-channels">
+          <p>Find community events and volunteer announcements through PythonPH’s social media channels and newsletter:</p>
+          <ul aria-label="PythonPH social media channels and newsletter">
+            <li><a class="channel-link" href="https://www.linkedin.com/company/pythonph/">LinkedIn</a></li>
+            <li><a class="channel-link" href="https://www.facebook.com/groups/pythonph/">Facebook</a></li>
+            <li><a class="channel-link" href="https://www.instagram.com/pythonph/">Instagram</a></li>
+            <li><a class="channel-link" href="https://python.ph/#contact">Newsletter</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
 
   <!-- PHILOSOPHY -->
-  <section class="wrap" id="philosophy">
+  <section class="section section-blue" id="philosophy">
+    <div class="wrap">
     <h2>Philosophy Behind Kaizend</h2>
     <p>Improvement is an ongoing rhythm built into how we work and who we become.</p>
 
@@ -273,15 +176,15 @@
 Continuous Improvement)</p>
       </article>
       <article class="card">
-        <h4>"d" for daemon (Always Running)</h4>
-        <p>The "d" is based on the Unix convention for a daemonized
-        process or in our case, something that we always seek to do. We
-        are a group who seeks to improve as a way of life </p>
+        <h4>"d" for daemon (Continuous Improvement as a Way of Life)</h4>
+        <p>The “d” is inspired by the Unix convention for a daemon process. For Kaizend, it symbolizes continuous improvement as an ongoing practice — not an expectation that volunteers must always be available.</p>
       </article>
     </div>
 
     <div class="grid cards">
-      <article class="card">
+      <article class="card logo-meaning">
+        <div class="meaning-mark" aria-hidden="true"><img src="kaizend-logo.svg" alt="" width="214" height="70" loading="lazy"></div>
+        <div>
         <h3>Meaning of the Kaizend Logo</h3>
         <p>In essence, it symbolizes <strong>balance. impact. growth. calm.</strong></p>
         <ul>
@@ -289,43 +192,49 @@ Continuous Improvement)</p>
           <li>The <strong>ripples</strong> below the stack of zen stones represents the positive impact we make as a group — as we apply continuous improvement and aim to be well-rounded individuals, it trickles down and naturally creates a positive impact to the PH Tech Community / society.</li>
           <li>The <strong>lotus leaf</strong> below the stack of zen stones symbolizes growth through hardships. Like a lotus flower, we too have the ability to rise from the muddy water, bloom out of the darkness and radiate into the world.</li>
         </ul>
+        </div>
       </article>
     </div>
-
+    </div>
   </section>
 
-  <div class="rule"></div>
 
   <!-- STRUCTURE -->
-  <section class="wrap" id="structure">
+  <section class="section section-dark" id="structure">
+    <div class="wrap structure-layout">
+    <div class="structure-copy">
     <h2>Leadership Structure</h2>
-    <p><strong>Board ⇄ Kaizend ⇄ Seasonal Volunteers ← Wider Community</strong></p>
+    <p class="leadership-flow"><strong>Board ⇄ <span>Kaizend</span> ⇄ Seasonal Volunteers ← Wider Community</strong></p>
     <p>Kaizend is the core that keeps energy flowing across every layer of the community.</p>
 
-    <p>But beyond structure, it’s the <i>spirit</i> that keeps us going. <strong>Joy and inspiration are powerful fuels</strong> — when morale is high at the core, it ripples outward to everyone we reach. Think of it like spreading a really good kind of virus.</p>
+    <p>Beyond structure, it's the spirit that keeps us going. When we find joy and inspiration in what we do, that positive energy ripples outward into the wider community.</p>
 
-    <h3>How people become part of the Core</h3>
+    </div>
+    <div class="structure-panel">
+    <h3>Becoming and Remaining a Core Volunteer</h3>
     <ul class="list">
-      <li><strong>By Invitation and Vouching:</strong> Selected from seasonal volunteers who showed initiative and are vouched by current members.</li>
-      <li><strong>Annual Renewal:</strong> We refresh membership each year to keep momentum high and perspectives fresh.</li>
-      <li><strong>Stewardship Mindset:</strong> It’s not about titles — it’s about care, growth, and responsibility.</li>
+      <li><strong>By Invitation and Vouching:</strong> Volunteers who demonstrate consistent contributions, initiative, and collaboration may be recommended by existing core volunteers and invited to join Kaizend.</li>
+      <li><strong>Ongoing Commitment:</strong> Core volunteers maintain their membership through active participation, meaningful contributions, and fulfillment of the annual upkeep requirements.</li>
+      <li><strong>Stewardship Mindset:</strong> It's not about titles — it's about taking responsibility, helping others grow, and contributing to the long-term sustainability of PythonPH.</li>
     </ul>
+    </div>
+    </div>
   </section>
 
-  <div class="rule"></div>
 
   <!-- RHYTHM -->
-  <section class="wrap" id="rhythm">
+  <section class="section" id="rhythm">
+    <div class="wrap">
     <h2>The Kaizend Rhythm</h2>
-    <p>Each year follows a sustainable cycle of learning, leadership, and renewal.</p>
+    <p>Each year follows a cycle of community work, reflection, learning, and leadership transition.</p>
 
-    <div class="grid grid-3 cards">
+    <div class="grid grid-3 cards rhythm-cards">
       <article class="card">
         <h3>1. PyCon Season (September–March)</h3>
         <p>Core members lead committees, execute programs, and mentor seasonal volunteers in real work.</p>
       </article>
       <article class="card">
-        <h3>2. Renewal &amp; Reflection (April–July)</h3>
+        <h3>2. Reflection &amp; Succession Planning (April–July)</h3>
         <p>We review, document what worked, and nominate new members who demonstrated initiative.</p>
       </article>
       <article class="card">
@@ -333,59 +242,103 @@ Continuous Improvement)</p>
         <p>New chairs step up, committees re-form, and the next cycle begins with shared purpose.</p>
       </article>
     </div>
+    </div>
   </section>
 
-  <div class="rule"></div>
 
   <!-- PRIVILEGES -->
-  <section class="wrap" id="privileges">
-    <h2>Privileges and Upkeep</h2>
-    <h4>We Invest in Those Who Build</h4>
-    <p>Kaizend is a two-way investment — you give your best to the community, and we help you grow as a leader, technologist, and human being.</p>
+  <section class="section section-white" id="privileges">
+    <div class="wrap">
+    <h2>How We Support Your Growth</h2>
+    <p>We believe that investing in our volunteers helps us build a stronger and more sustainable community.</p>
 
-    <div class="grid grid-2 cards">
-      <article class="card">
-        <h3>Core Volunteer Benefits</h3>
+    <div class="grid grid-2 cards benefit-cards">
+      <article class="card benefit-card">
+        <h3>Growth Support and Resources</h3>
         <ul class="list">
-          <li><strong>Continuous Improvement Fund:</strong> we provide an exclusive fund per Kaizend member per year for training, certifications, or attending PyCon abroad*.<small></br><em>*Subject to the availability of our shared CI fund — because we grow together, within our means.</em></small></li>
-          <li><strong>Exclusive Kaizend Activities:</strong> Team Building, Year-End Gatherings, and focused Kaizend Sessions.</li>
-          <li><strong>Professional Identity:</strong> Official <code>@kaizend.org</code> email address.</li>
-          <li><strong>Mastermind Network:</strong> Mentorship and collaboration with experienced community leaders.</li>
+          <li><strong>Continuous Improvement Fund:</strong> Financial support for eligible volunteers pursuing technical development, subject to available funding.</li>
+          <li><strong>Kaizend Team Building and Year-End Party:</strong> Annual opportunities to connect, reflect on our experiences, celebrate contributions, and enjoy each other's company.</li>
+          <li><strong>Learning, Training, and Mentorship:</strong> The Volunteer Engagement (Kaizend) committee provides training, mentorship, and exercises to support continuous learning and volunteer development.</li>
+          <li><strong>Organizational Email:</strong> A dedicated <code>@kaizend.org</code> email address for organization-related communication and applicable nonprofit app discounts.</li>
         </ul>
       </article>
-      <article class="card">
+      <article class="card commitment-card">
         <h3>Core Volunteer Commitment and Upkeep</h3>
-        <ul class="list">
-          <li><strong>Take Ownership:</strong> Lead a key part of your PyCon PH committee’s work and see it through with your team.</li>
-          <li><strong>Keep the momentum:</strong> Stay involved beyond the event — support your PythonPH committee, share what you learn, and help others do the same.</li>
+        <p>Being part of Kaizend means taking an active role in building and sustaining PythonPH — not just during PyCon season, but throughout the year.</p>
+        <h4>What we expect from our core volunteers:</h4>
+        <ul class="list commitment-list">
+          <li><strong>Take ownership.</strong> Actively contribute to at least one committee, take initiative, and see your commitments through.</li>
+          <li><strong>Be dependable.</strong> Respect the time and efforts of your fellow volunteers. Your team relies on you.</li>
+          <li><strong>Practice continuous improvement.</strong> Be open to learning, feedback, experimentation, and sharing what you learn with others.</li>
+          <li><strong>Manage your time responsibly.</strong> We trust you to manage your own time without micromanagement. Take on responsibilities you can realistically sustain and communicate when your capacity changes.</li>
         </ul>
       </article>
+    </div>
+    <div class="upkeep-requirements card">
+      <div>
+        <h3>Annual upkeep requirements</h3>
+        <p>To maintain good standing as a core volunteer, members are expected to fulfill all three requirements annually:</p>
+      </div>
+      <ol class="list">
+        <li>Volunteer for PyCon.</li>
+        <li>Attend the annual Kaizend Team Building.</li>
+        <li>Contribute to other PythonPH events, initiatives, or administrative work.</li>
+      </ol>
+      <p class="handbook-note">Further details are outlined in the PythonPH Core Volunteer's Handbook.</p>
+    </div>
     </div>
   </section>
 
-  <div class="rule"></div>
 
   <!-- FAQ -->
-  <section class="wrap" id="faq">
+  <section class="section section-blue" id="faq">
+    <div class="wrap faq-layout">
     <h2>Frequently Asked Questions</h2>
-    <div class="grid cards">
-      <article class="card">
-        <h3>Who can join Kaizend?</h3>
+    <div class="faq-items">
+      <details class="faq-item" open>
+        <summary><h3>Who can join Kaizend?</h3></summary>
         <p>Active volunteers who’ve shown initiative, teamwork, and genuine care for the community. Candidates are usually nominated by current core members.</p>
-      </article>
-      <article class="card">
-        <h3>How are members selected?</h3>
-        <p>New members are invited after each PyCon cycle, based on performance and peer recommendations. It’s less about position — more about contribution and potential.</p>
-      </article>
-      <article class="card">
-        <h3>What if a member becomes inactive?</h3>
-        <p>We practice kind accountability. Members who can’t fulfill commitments step back, creating space for others to grow into leadership.</p>
-      </article>
-      <article class="card">
-        <h3>Is Kaizend only for technical leaders?</h3>
+      </details>
+      <details class="faq-item">
+        <summary><h3>How are members selected?</h3></summary>
+        <p>Core volunteers are invited from people who have contributed consistently to PythonPH and worked well with others. A current core volunteer or committee head typically vouches for and mentors a candidate while their contributions are evaluated. An invitation is not automatic; it depends on peer agreement and available capacity in the core group.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>What if a member becomes inactive?</h3></summary>
+        <p>Kaizend membership is an ongoing commitment rather than a permanent recognition of past contributions. Core volunteers are responsible for understanding and fulfilling the upkeep requirements outlined in our Core Volunteer's Handbook.</p>
+        <p>We understand that life happens and priorities change. If you need to take a break or can no longer sustain your responsibilities as a core volunteer, we encourage you to communicate this with the team.</p>
+        <p>When a member has been inactive for an extended period, we reach out to check in. Members who remain inactive or are persistently unable to fulfill their core volunteer commitments may be removed from the core volunteer group following a review.</p>
+        <p>We continue to value their past contributions. Stepping down from the core due to inactivity does not mean leaving the PythonPH community. They are welcome to contribute as seasonal volunteers or join community events as attendees.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Is Kaizend only for technical leaders?</h3></summary>
         <p>No. We value organizers, creatives, and educators — anyone who makes PythonPH more inclusive, sustainable, and impactful.</p>
-      </article>
+      </details>
+      <details class="faq-item">
+        <summary><h3>What is the difference between a core volunteer and a seasonal volunteer?</h3></summary>
+        <p>Core volunteers take on an ongoing commitment to PythonPH, contributing to its operations, events, and initiatives throughout the year. They help provide continuity, mentor other volunteers, and develop future community leaders.</p>
+        <p>Seasonal volunteers contribute their time and skills to specific events, projects, or initiatives based on their interests and availability.</p>
+        <p>Both play important roles in sustaining and growing the PythonPH community. You don't have to be a core volunteer to make a meaningful difference.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>How much time am I expected to commit as a core volunteer?</h3></summary>
+        <p>We don't impose a fixed number of volunteer hours. The time commitment varies depending on your role, responsibilities, and the activities your team is working on.</p>
+        <p>We encourage core volunteers to take on responsibilities they can realistically sustain alongside their work, studies, and personal lives.</p>
+        <p>What matters is that you actively contribute, follow through on your commitments, and communicate with your team. We value autonomy, reliability, and respect for each other's time.</p>
+      </details>
     </div>
+    </div>
+    <aside class="leader-invitation" aria-labelledby="leader-invitation-title">
+      <div>
+        <p class="growth-kicker">For community leaders</p>
+        <h3 id="leader-invitation-title">Building a Sustainable Community of Your Own?</h3>
+      </div>
+      <div class="leader-invitation-copy">
+        <p>We believe that communities grow stronger when we share not only what we know, but also what we've learned about building and sustaining them.</p>
+        <p>If you're a community leader interested in learning more about Kaizend, exchanging experiences, or exploring how a similar leadership and continuous improvement program could work for your community, we'd love to hear from you.</p>
+        <p><a href="mailto:directors@kaizend.org">Reach out to us</a> to start a conversation.</p>
+      </div>
+    </aside>
   </section>
 
 <!--   <div class="rule"></div>
@@ -399,6 +352,7 @@ Continuous Improvement)</p>
     </div>
   </section>
  -->
+  </main>
   <footer>
     <div class="wrap">© 2025 PythonPH Kaizend · Built by the community, for the community.</div>
     <div class="wrap">Kaizend Leadership Program created by <a href="https://codemickeycode.com">Micaela Reyes</a> and <a href="https://mattlebrun.com">Matt Lebrun</a>.</div>
