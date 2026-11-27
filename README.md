@@ -1,7 +1,8 @@
 # kaizend-website
 
 Static website for PythonPH Kaizend. The page uses `index.html`, `styles.css`,
-`script.js`, and the original `kaizend-logo.svg`.
+`script.js`, the original `kaizend-logo.svg`, and supporting photographs in
+`assets/images/`.
 
 ## Preview locally
 
