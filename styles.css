@@ -174,7 +174,8 @@ strong { font-weight: 700; }
 #privileges > .wrap > p { color: var(--muted); font-size: 20px; }
 #privileges .card { background: var(--bg); border-color: transparent; padding: 36px; }
 #privileges .card:first-child { background: var(--blue-light); }
-.growth-support { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; gap: 24px; width: 100%; max-width: none; }
+.growth-support { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 24px; width: 100%; max-width: none; }
+.support-photos { align-items: start; }
 .growth-support .benefit-card { padding: 36px; }
 .commitment-heading { margin-top: 80px; }
 .commitment-card { margin-top: 28px; }
