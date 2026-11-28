@@ -85,6 +85,7 @@ strong { font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 11px 19px; border: 1px solid var(--blue); border-radius: 999px; font-size: 15px; font-weight: 700; transition: background .2s, color .2s, transform .2s; }
 .button:hover { text-decoration: none; transform: translateY(-1px); }
+.button svg { flex-shrink: 0; margin-right: 8px; }
 .button-primary { color: #fff; background: var(--blue); }
 .button-primary:hover { color: #fff; background: #3478c6; }
 .button-secondary { color: var(--blue-text); background: transparent; }
