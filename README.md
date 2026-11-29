@@ -18,11 +18,11 @@ Open http://localhost:8000.
 
 The homepage uses `assets/images/kaizend-social-preview.png` for social sharing.
 Its editable source is `assets/images/kaizend-social-preview.svg`. To regenerate
-the logo raster and the 1200 × 630 preview with `rsvg-convert` (librsvg) and the
-Noto Sans font installed, run from this directory:
+the 1200 × 630 preview with `rsvg-convert` (librsvg), run from this directory.
+The source uses `kaizend-logomark.png` and Glacial Indifference, with Noto Sans
+as a fallback when the website font is not installed locally:
 
 ```sh
-rsvg-convert --width 620 --output assets/images/kaizend-social-logo.png kaizend-logo.svg
 rsvg-convert --output assets/images/kaizend-social-preview.png assets/images/kaizend-social-preview.svg
 ```
 
